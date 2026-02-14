@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Valentine's Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"> <!-- Single romantic font for all slides -->
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive; /* Same font for all slides */
+            background: linear-gradient(to bottom, #dc143c, #ffb6c1); /* Crimson to pink gradient */
+            color: #ffd700; /* Gold text */
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .slide {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .hearts {
+            font-size: 4em;
+            animation: pulse 1.5s infinite, rain 5s linear infinite;
+            position: relative;
+        }
+        .emojis {
+            font-size: 4em;
+            animation: pulse 1.5s infinite, rain 5s linear infinite;
+            position: relative;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes rain {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p, .poem, .caption {
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        audio {
+            display: none; /* Hidden, auto-plays */
+        }
+    </style>
+</head>
+<body>
+    <!-- Romantic Instrumental Music -->
+    <audio autoplay loop>
+        <source src="https://example.com/romantic-instrumental.mp3" type="audio/mpeg"> <!-- Replace with your SoundCloud URL -->
+    </audio>
+
+    <div id="slideshow">
+        <!-- Slide 1: Special Surprise (No Dropping Hearts) -->
+        <div class="slide" id="slide1">
+            <h1>A special surprise awaits.</h1>
+            <p>Let's begin the magic!!</p>
+        </div>
+        
+        <!-- Slide 2: Poem About Your Story -->
+        <div class="slide" id="slide2">
+            <div class="poem">
+                Met as friends, became besties so fun,<br>
+                GF-BF love, our story begun.<br>
+                Small fight broke us, but talks stayed near,<br>
+                Tried again—now BFF, no fear!<br>
+                Valentine promise—together forever.
+            </div>
+        </div>
+        
+        <!-- Slide 3: Happy Valentine's Day with Caption (No Dropping Hearts) -->
+        <div class="slide" id="slide3">
+            <h1>Happy Valentine's Day Rattt!!!</h1>
+            <p>From ur Myauuu</p>
+            <div class="caption">You are my everything, my love.</div>
+        </div>
+        
+        <!-- Slide 4: From Your Lovely Message -->
+        <div class="slide" id="slide4">
+            <p>from your lovely 'Friend = Best Friend = Girlfriend = Ex = Best Friend Forever!!'</p>
+        </div>
+        
+        <!-- Slide 5: Love You (No Dropping Hearts or Emojis) -->
+        <div class="slide" id="slide5">
+            <h1>Love uuuuu!!💋</h1>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.style.display = 'none');
+            slides[index].style.display = 'block';
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-advance every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Start with first slide
+        showSlide(0);
+
+        // Click to advance
+        document.addEventListener('click', nextSlide);
+    </script>
+</body>
+</html>
